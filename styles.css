@@ -13,8 +13,6 @@ h2{font-size:clamp(2rem,7vw,4.2rem);max-width:16ch}
 .label,.eyebrow{font:600 .9rem/1 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
 .lead{font-size:clamp(1rem,2.2vw,1.2rem);max-width:56ch;color:#d9d9d9}
 .btn{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:0 26px;font:600 1rem/1 var(--label);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:2px solid transparent;transition:background .2s,color .2s,border-color .2s}
-.btn--wa{background:var(--wa);color:var(--black)}.btn--wa:hover{background:#fff}
-.btn--ghost{border-color:var(--white)}.btn--ghost:hover{background:var(--white);color:var(--black)}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 .site-header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px var(--pad);background:rgba(16,16,16,.92);border-bottom:1px solid #2e2e2e}
 .logo{font:400 1.5rem/1 var(--display);text-decoration:none;color:var(--red);letter-spacing:.04em}.logo span{font:600 .8rem var(--label);letter-spacing:.14em;color:var(--white);margin-left:6px}
@@ -49,7 +47,7 @@ h2{font-size:clamp(2rem,7vw,4.2rem);max-width:16ch}
 .faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
 .faq summary::after{content:'+';color:var(--red);font-size:1.4rem;line-height:1}.faq details[open] summary::after{content:'\2212'}
 .faq summary::-webkit-details-marker{display:none}.faq p{margin-top:10px;color:#d9d9d9}.faq p a{color:var(--wa)}
-.final{background:var(--red);color:var(--black)}.final .lead{color:var(--black)}.final h2{max-width:14ch}.final .btn--wa{background:var(--black);color:var(--white)}.final .btn--wa:hover{background:var(--white);color:var(--black)}
+.final{background:var(--red);color:var(--black)}.final .lead{color:var(--black)}.final h2{max-width:14ch}
 .site-footer{padding:48px var(--pad) 96px;display:grid;gap:10px;background:var(--black);color:#cfcfcf}.site-footer .tag{font:400 1.6rem var(--display);text-transform:uppercase;color:var(--white)}.small{font-size:.85rem;color:#8a8a8a}
 .sticky-wa{position:fixed;left:16px;right:16px;bottom:14px;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.45)}
 
@@ -141,35 +139,6 @@ h2{letter-spacing:.02em;max-width:18ch;line-height:1.05}
 .map iframe{display:block;width:100%;height:340px;border:0}
 @media (min-width:900px){.map iframe{height:440px}}
 
-/* ===== Social buttons: colour sweep rises from below, icon pops and spins, arrow slides in ===== */
-.socials{display:grid;gap:14px;margin:10px 0 6px}
-.socials__row{display:grid;gap:10px;grid-template-columns:1fr}
-.soc{--c:#fff;position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 20px;border:2px solid #4a4a4a;color:var(--white);text-decoration:none;font:600 1.05rem/1 var(--label);letter-spacing:.12em;text-transform:uppercase;-webkit-tap-highlight-color:transparent}
-.soc--yt{--c:#FF0000}.soc--fb{--c:#1877F2}.soc--ig{--c:#E1306C}
-.soc::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--c);transform:translateY(101%) skewY(-6deg);transform-origin:left bottom;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.soc__ic{display:grid;place-items:center;width:26px;height:26px;flex:none;transition:transform .5s cubic-bezier(.3,1.6,.4,1)}
-.soc__ic svg{width:100%;height:100%;fill:currentColor}
-.soc__t{flex:1}
-.soc__go{opacity:0;transform:translate(-8px,8px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1);font-size:1.3rem}
-.soc:focus-visible{outline:2px solid var(--white);outline-offset:3px;border-color:var(--c)}
-.soc:focus-visible::before,.soc:active::before{transform:translateY(0) skewY(0)}
-.soc:focus-visible .soc__ic,.soc:active .soc__ic{transform:rotate(360deg) scale(1.15)}
-.soc:focus-visible .soc__go,.soc:active .soc__go{opacity:1;transform:none}
-@media (hover:hover){
-  .soc:hover{border-color:var(--c)}
-  .soc:hover::before{transform:translateY(0) skewY(0)}
-  .soc:hover .soc__ic{transform:rotate(360deg) scale(1.15)}
-  .soc:hover .soc__go{opacity:1;transform:none}
-}
-@media (min-width:640px){.socials__row{grid-template-columns:repeat(3,1fr);max-width:760px}}
-@media (prefers-reduced-motion:reduce){.soc::before,.soc__ic,.soc__go{transition:none}.soc:hover .soc__ic,.soc:active .soc__ic{transform:none}}
-.soc::before{transform:translateY(150%) skewY(-6deg)}
-.soc--ig .soc__ic svg{fill:none}
-.soc--ig .soc__ic svg circle[r="1"]{fill:currentColor}
-.soc::before{transform:none;clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%);transition:clip-path .5s cubic-bezier(.2,.8,.2,1)}
-.soc:focus-visible::before,.soc:active::before{transform:none;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-@media (hover:hover){.soc:hover::before{transform:none;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
-@media (prefers-reduced-motion:reduce){.soc::before{transition:none}}
 
 /* Pin fix: must out-rank `.hero{position:relative}` above, otherwise the hero scrolls away instead of staying pinned */
 .hero.hero--pinned{position:sticky;top:0}
@@ -185,3 +154,68 @@ html{scroll-padding-top:84px}
 .js .seam-db{opacity:0;transition:opacity .35s ease}
 .js.is-scrolled .seam-db{opacity:1}
 @media (prefers-reduced-motion:reduce){.js .seam-db{transition:none}}
+
+/* ===== Buttons (arcade pill style): glossy gradient, dark ring, hard drop-shadow that presses down ===== */
+.btn{--top:#54ec91;--bot:#1ab955;--sh:#0b6b30;--ink:#04210f;position:relative;overflow:hidden;isolation:isolate;min-height:52px;margin-bottom:5px;padding:0 30px;border:3px solid #0a0a0a;border-radius:999px;color:var(--ink);font-weight:700;background:linear-gradient(180deg,var(--top),var(--bot));box-shadow:0 5px 0 0 var(--sh),inset 0 2px 0 rgba(255,255,255,.4);transition:transform .14s ease,box-shadow .14s ease,filter .2s;-webkit-tap-highlight-color:transparent}
+.btn--ghost{--top:#ff7770;--bot:#d12d29;--sh:#7a1411;--ink:#fff}
+.btn--wa:hover,.btn--wa:focus-visible{background:linear-gradient(180deg,var(--top),var(--bot));color:var(--ink)}
+.btn--ghost:hover,.btn--ghost:focus-visible{background:linear-gradient(180deg,var(--top),var(--bot));color:var(--ink)}
+.btn::after{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);pointer-events:none}
+.btn:active{transform:translateY(5px);box-shadow:0 0 0 0 var(--sh),inset 0 2px 0 rgba(255,255,255,.4)}
+@media (hover:hover){
+  .btn:hover{transform:translateY(2px);box-shadow:0 3px 0 0 var(--sh),inset 0 2px 0 rgba(255,255,255,.4);filter:brightness(1.06)}
+  .btn:hover::after{animation:btn-shine .7s ease}
+  .btn:hover:active{transform:translateY(5px);box-shadow:0 0 0 0 var(--sh)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn--wa:not(.nav-cta)::after{animation:btn-shine 4.2s ease-in-out 1.2s infinite}
+  .btn:focus-visible::after{animation:btn-shine .7s ease}
+}
+@keyframes btn-shine{0%{left:-70%}55%,100%{left:140%}}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.nav-cta{margin-bottom:0;min-height:46px;padding:0 22px}
+.sticky-wa{margin-bottom:0;bottom:18px}
+
+/* ===== Social buttons: gradient pill with a rounded-triangle icon tab and a soft reflection ===== */
+.socials{display:grid;gap:18px;margin:10px 0 6px}
+.socials__row{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);max-width:440px}
+.soc{--a:#8f0000;--b:#ff3d3d;--glow:rgba(255,50,50,.5);--tabink:#e60000;position:relative;display:flex;align-items:center;min-height:62px;padding:0 24px 0 86px;border-radius:999px;background:linear-gradient(90deg,var(--a),var(--b));background-size:170% 100%;background-position:0 0;color:#fff;text-decoration:none;font:700 1.1rem/1 var(--label);letter-spacing:.12em;text-transform:uppercase;box-shadow:0 16px 16px -12px var(--glow),inset 0 2px 0 rgba(255,255,255,.28);transition:background-position .55s ease,transform .25s ease,box-shadow .25s ease;-webkit-tap-highlight-color:transparent}
+.soc--fb{--a:#0a3fb0;--b:#3aa0ff;--glow:rgba(40,130,255,.5);--tabink:#1877F2}
+.soc--ig{--a:#5b2be0;--b:#f0488a;--glow:rgba(225,48,108,.5);--tabink:#c2185b}
+.soc::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.32) 48%,transparent 62%);background-size:260% 100%;background-position:130% 0;transition:background-position .8s ease}
+.soc__tab{position:absolute;left:-2px;top:50%;width:70px;height:70px;display:grid;place-items:center;transform:translateY(-50%);filter:drop-shadow(0 4px 5px rgba(0,0,0,.4));transition:transform .4s cubic-bezier(.3,1.6,.4,1)}
+.soc__tri{position:absolute;inset:0;width:100%;height:100%}
+.soc__tri path{fill:#f1f1f6;stroke:#f1f1f6;stroke-width:10;stroke-linejoin:round}
+.soc__ic{position:relative;display:block;width:24px;height:24px;margin-left:-8px;color:var(--tabink)}
+.soc__ic svg{display:block;width:100%;height:100%;fill:currentColor}
+.soc--ig .soc__ic svg{fill:none}.soc--ig .soc__ic svg circle[r="1"]{fill:currentColor}
+.soc__t{flex:1}
+.soc__go{font-size:1.3rem;opacity:.55;transition:transform .3s ease,opacity .3s ease}
+.soc:active{transform:translateY(1px) scale(.985)}
+.soc:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.soc:focus-visible,.soc:active{background-position:100% 0}
+.soc:focus-visible::before,.soc:active::before{background-position:-30% 0}
+.soc:focus-visible .soc__tab,.soc:active .soc__tab{transform:translateY(-50%) translateX(6px) rotate(-8deg) scale(1.08)}
+.soc:focus-visible .soc__go,.soc:active .soc__go{opacity:1;transform:translateX(4px)}
+@media (hover:hover){
+  .soc:hover{background-position:100% 0;transform:translateY(-3px);box-shadow:0 22px 18px -12px var(--glow),inset 0 2px 0 rgba(255,255,255,.28)}
+  .soc:hover::before{background-position:-30% 0}
+  .soc:hover .soc__tab{transform:translateY(-50%) translateX(6px) rotate(-8deg) scale(1.08)}
+  .soc:hover .soc__go{opacity:1;transform:translateX(4px)}
+}
+@media (min-width:1000px){.socials__row{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px}}
+@media (prefers-reduced-motion:reduce){.soc,.soc::before,.soc__tab,.soc__go,.btn{transition:none}.btn::after{display:none}}
+
+/* ===== Final CTA: photo background (athlete on the left, copy on the right) ===== */
+.final{isolation:isolate;overflow:hidden;min-height:clamp(560px,78svh,760px);justify-content:flex-end;background:var(--black)}
+.final::before{content:'';position:absolute;inset:0;z-index:-2;background:var(--black) url('assets/final-bg-mobile.webp') 18% 0/cover no-repeat}
+.final::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(16,16,16,.95) 0,rgba(16,16,16,.82) 42%,rgba(16,16,16,.25) 100%)}
+.final h2{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.final .lead{color:#ececec;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+@media (min-width:900px){
+  .final{justify-content:center;padding-left:max(50%,var(--pad))}
+  .final::before{background:var(--black) url('assets/final-bg.webp') 12% 30%/cover no-repeat}
+  .final::after{background:linear-gradient(to right,rgba(16,16,16,.05) 0,rgba(16,16,16,.55) 42%,rgba(16,16,16,.9) 62%)}
+}
+
+.site-footer{grid-template-columns:minmax(0,1fr)}
