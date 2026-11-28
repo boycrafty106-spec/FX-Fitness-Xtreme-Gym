@@ -84,12 +84,6 @@ h2{font-size:clamp(2rem,7vw,4.2rem);max-width:16ch}
 .section{background:var(--black)}.section--graphite{background:var(--graphite)}.final{background:var(--red)}
 .hero--pinned{position:sticky;top:0}
 #about{border-top:6px solid var(--red)}
-@media (prefers-reduced-motion:no-preference){
-  @supports (animation-timeline:scroll()){
-    .hero--pinned>*{transform-origin:50% 100%;animation:hero-recede linear both;animation-timeline:scroll(root block);animation-range:0 80svh}
-    @keyframes hero-recede{to{transform:scale(.96);opacity:.35}}
-  }
-}
 
 /* ===== Hero athlete: headline sits BEHIND the cutout, copy and buttons sit in front ===== */
 .hero{position:relative;overflow:hidden}
@@ -113,12 +107,69 @@ h2{font-size:clamp(2rem,7vw,4.2rem);max-width:16ch}
 }
 @media (min-width:900px){.logo{margin-right:28px;white-space:nowrap}}
 
-/* ===== Dumbbell on the seam (estate "cloudscape" idea): fixed to the top edge of the section that rises over the pinned hero ===== */
-#about{--db-w:min(92vw,1000px);--db-h:calc(var(--db-w)*.547);--db-over:.56;padding-top:calc(var(--db-h)*(1 - var(--db-over)) + clamp(24px,5vw,56px))}
+/* ===== Barbell on the seam (estate "cloudscape" idea): fixed to the top edge of the section that rises over the pinned hero ===== */
+#about{--db-w:min(92vw,1100px);--db-h:calc(var(--db-w)*.27);--db-over:.56;padding-top:calc(var(--db-h)*(1 - var(--db-over)) + clamp(24px,5vw,56px))}
 .seam-db{position:absolute;left:50%;top:0;z-index:6;width:var(--db-w);transform:translate(-50%,calc(var(--db-over)*-100%));pointer-events:none;user-select:none}
 .seam-db img{display:block;width:100%;height:auto}
-@media (max-width:699px){#about{--db-w:112vw}.seam-db{max-width:none}}
-@media (min-width:900px){#about{--db-w:min(62vw,1000px)}}
+@media (max-width:699px){#about{--db-w:108vw}.seam-db{max-width:none}}
+@media (min-width:900px){#about{--db-w:min(72vw,1100px)}}
 main{overflow-x:clip}
 .primary-nav a{white-space:nowrap}
 @media (min-width:900px) and (max-width:1250px){.logo span{display:none}.primary-nav{gap:16px}}
+
+/* ===== Readability pass ===== */
+body{font-size:1.0625rem;line-height:1.7}
+p{color:#e4e4e4}
+.lead{font-size:clamp(1.08rem,2.2vw,1.25rem);color:#ececec;line-height:1.65}
+.label,.eyebrow{font-size:1rem;letter-spacing:.12em}
+h2{letter-spacing:.02em;max-width:18ch;line-height:1.05}
+.btn{font-size:1.05rem;letter-spacing:.1em}
+.primary-nav a:not(.btn){font-size:1.05rem}
+.section{gap:26px}
+.split p:not(.label),.fac dd,.info dd,.programs div,.faq p{color:#e4e4e4;font-size:1.0625rem}
+.faq summary{font-size:1.1rem;line-height:1.4}
+.note{color:#b8b8b8;font-size:1rem}
+.proof{color:#dcdcdc;font-size:1rem}
+.small{color:#a8a8a8}
+.programs span{letter-spacing:.015em}
+.programs div p{max-width:46ch}
+.hero .lead{text-shadow:0 1px 12px #101010}
+.final h2,.final .lead{color:#101010}
+
+/* ===== Map ===== */
+.map{width:100%;max-width:1000px;margin-top:8px;border:1px solid #3a3a3a;background:var(--graphite)}
+.map iframe{display:block;width:100%;height:340px;border:0}
+@media (min-width:900px){.map iframe{height:440px}}
+
+/* ===== Social buttons: colour sweep rises from below, icon pops and spins, arrow slides in ===== */
+.socials{display:grid;gap:14px;margin:10px 0 6px}
+.socials__row{display:grid;gap:10px;grid-template-columns:1fr}
+.soc{--c:#fff;position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 20px;border:2px solid #4a4a4a;color:var(--white);text-decoration:none;font:600 1.05rem/1 var(--label);letter-spacing:.12em;text-transform:uppercase;-webkit-tap-highlight-color:transparent}
+.soc--yt{--c:#FF0000}.soc--fb{--c:#1877F2}.soc--ig{--c:#E1306C}
+.soc::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--c);transform:translateY(101%) skewY(-6deg);transform-origin:left bottom;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.soc__ic{display:grid;place-items:center;width:26px;height:26px;flex:none;transition:transform .5s cubic-bezier(.3,1.6,.4,1)}
+.soc__ic svg{width:100%;height:100%;fill:currentColor}
+.soc__t{flex:1}
+.soc__go{opacity:0;transform:translate(-8px,8px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1);font-size:1.3rem}
+.soc:focus-visible{outline:2px solid var(--white);outline-offset:3px;border-color:var(--c)}
+.soc:focus-visible::before,.soc:active::before{transform:translateY(0) skewY(0)}
+.soc:focus-visible .soc__ic,.soc:active .soc__ic{transform:rotate(360deg) scale(1.15)}
+.soc:focus-visible .soc__go,.soc:active .soc__go{opacity:1;transform:none}
+@media (hover:hover){
+  .soc:hover{border-color:var(--c)}
+  .soc:hover::before{transform:translateY(0) skewY(0)}
+  .soc:hover .soc__ic{transform:rotate(360deg) scale(1.15)}
+  .soc:hover .soc__go{opacity:1;transform:none}
+}
+@media (min-width:640px){.socials__row{grid-template-columns:repeat(3,1fr);max-width:760px}}
+@media (prefers-reduced-motion:reduce){.soc::before,.soc__ic,.soc__go{transition:none}.soc:hover .soc__ic,.soc:active .soc__ic{transform:none}}
+.soc::before{transform:translateY(150%) skewY(-6deg)}
+.soc--ig .soc__ic svg{fill:none}
+.soc--ig .soc__ic svg circle[r="1"]{fill:currentColor}
+.soc::before{transform:none;clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%);transition:clip-path .5s cubic-bezier(.2,.8,.2,1)}
+.soc:focus-visible::before,.soc:active::before{transform:none;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+@media (hover:hover){.soc:hover::before{transform:none;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+@media (prefers-reduced-motion:reduce){.soc::before{transition:none}}
+
+/* Pin fix: must out-rank `.hero{position:relative}` above, otherwise the hero scrolls away instead of staying pinned */
+.hero.hero--pinned{position:sticky;top:0}
