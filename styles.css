@@ -54,7 +54,9 @@ h2{font-size:clamp(2rem,7vw,4.2rem);max-width:16ch}
 /* ===== Circle scroll transition (Programs -> Facilities). Scoped to .fx-transition ===== */
 .fx-transition{--tt-circle:var(--red);--tt-ink:var(--white);--tt-dark:var(--black);--tt-distance:170svh;--tt-fs:56px}
 .fx-transition__stage{position:relative;height:70vh;height:70svh;min-height:360px;display:grid;place-items:center;overflow:hidden;background:var(--graphite)}
-.fx-transition__stage:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0 22px,rgba(255,255,255,.035) 22px 23px)}
+.fx-transition__stage{background:var(--graphite) url('assets/transition-bg-mobile.webp') 58% 0/cover no-repeat}
+.fx-transition__stage:before{content:'';display:none;position:absolute;inset:0;background:rgba(10,10,10,.5)}
+@media (min-width:900px){.fx-transition__stage{background-image:url('assets/transition-bg.webp');background-position:50% 8%}}
 .fx-transition__circle{position:absolute;inset:-1px;background:var(--tt-circle)}
 .fx-transition__title{position:relative;display:flex;flex-direction:column;align-items:center;font:400 var(--tt-fs)/.92 var(--display);text-transform:uppercase;color:var(--tt-ink);text-align:center}
 .fx-transition__title .tt-line:last-child{color:var(--tt-dark)}
@@ -219,3 +221,19 @@ html{scroll-padding-top:84px}
 }
 
 .site-footer{grid-template-columns:minmax(0,1fr)}
+
+/* ===== Refresh-safe layout =====
+   The circle section reserves its full scroll length and its starting look from the very first paint,
+   so the page cannot jump or flash when the scripts finish loading. JS adds .is-static only if the effect cannot run. */
+@media (prefers-reduced-motion:no-preference){
+  .js .fx-transition:not(.is-static){height:calc(100vh + var(--tt-distance));height:calc(100svh + var(--tt-distance))}
+  .js .fx-transition:not(.is-static) .fx-transition__stage{position:sticky;top:0;height:100vh;height:100svh;min-height:0;background-color:var(--graphite)}
+  .js .fx-transition:not(.is-static) .fx-transition__circle{display:block;clip-path:circle(calc(min(100vw,100vh)*.21) at 50% 50%);clip-path:circle(calc(min(100vw,100svh)*.21) at 50% 50%)}
+  .js .fx-transition:not(.is-static) .fx-transition__stage:before{display:block}
+  .js .fx-transition:not(.is-static) .fx-transition__join{display:grid}
+  .js .fx-transition:not(.is-static):not(.is-live) .fx-transition__title{opacity:0}
+}
+/* Hero is pinned by default (no late class change), unpinned only when it is taller than the screen */
+.hero{position:sticky;top:0}
+.hero.hero--unpinned{position:relative}
+@media (prefers-reduced-motion:reduce){.hero,.hero.hero--pinned{position:relative}}

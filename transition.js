@@ -19,6 +19,7 @@
   if ((prev && !root.previousElementSibling?.matches(prev)) ||
       (next && !root.nextElementSibling?.matches(next))) {
     console.warn('[fx-transition] not placed between', prev, 'and', next, '- left static.');
+    root.classList.add('is-static');
     return;
   }
 
@@ -125,14 +126,13 @@
     live = false;
   }
   window.FXTransition = { destroy };
-  window.addEventListener('pagehide', destroy);
 
   function start() {
-    if (reduce.matches) return;           // static, readable band (CSS)
+    if (reduce.matches) { root.classList.add('is-static'); return; }   // static, readable band (CSS)
     lastW = stage.clientWidth;
     Promise.resolve(window.gsap && window.ScrollTrigger ? 0 : load('vendor/gsap.min.js').then(() => load('vendor/ScrollTrigger.min.js')))
       .then(build)
-      .catch(() => { /* libraries failed: the static band stays, nothing breaks */ });
+      .catch(() => { root.classList.add('is-static'); /* libraries failed: the static band stays, nothing breaks */ });
   }
   // Wait until the page is fully loaded and the browser is idle, so loading speed is unaffected.
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));

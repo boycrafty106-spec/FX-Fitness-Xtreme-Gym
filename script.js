@@ -20,7 +20,7 @@
   probe.setAttribute('aria-hidden', 'true');
   probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
   document.body.appendChild(probe);
-  const update = () => hero.classList.toggle('hero--pinned', hero.offsetHeight <= (probe.offsetHeight || innerHeight) + 2);
+  const update = () => { const fits = hero.offsetHeight <= (probe.offsetHeight || innerHeight) + 2; hero.classList.toggle('hero--pinned', fits); hero.classList.toggle('hero--unpinned', !fits); };
   update();
   if ('ResizeObserver' in window) new ResizeObserver(update).observe(hero);
   addEventListener('resize', update, { passive: true });
