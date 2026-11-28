@@ -173,3 +173,15 @@ h2{letter-spacing:.02em;max-width:18ch;line-height:1.05}
 
 /* Pin fix: must out-rank `.hero{position:relative}` above, otherwise the hero scrolls away instead of staying pinned */
 .hero.hero--pinned{position:sticky;top:0}
+
+/* ===== Logo (cut-out badge) ===== */
+.logo{display:inline-flex;align-items:center;line-height:0}
+.logo__img{display:block;height:54px;width:auto}
+.site-header{padding-top:8px;padding-bottom:8px}
+.logo--foot .logo__img{height:120px}
+html{scroll-padding-top:84px}
+
+/* Barbell appears only once the visitor starts scrolling (never covers the hero buttons at rest) */
+.js .seam-db{opacity:0;transition:opacity .35s ease}
+.js.is-scrolled .seam-db{opacity:1}
+@media (prefers-reduced-motion:reduce){.js .seam-db{transition:none}}

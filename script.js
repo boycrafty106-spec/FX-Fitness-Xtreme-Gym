@@ -26,3 +26,10 @@
   addEventListener('resize', update, { passive: true });
   if (document.fonts) document.fonts.ready.then(update);
 })();
+
+(() => {
+  const root = document.documentElement;
+  const on = () => root.classList.toggle('is-scrolled', (window.scrollY || root.scrollTop) > 8);
+  on();
+  addEventListener('scroll', on, { passive: true });
+})();
